@@ -6,6 +6,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none';"/>
 <title>Report Usage App v1.0 — iOS Only</title>
 <style>
+
+
   :root {
     --bg:#0b1220; --panel:#121a2b; --line:#243049; --text:#e8eefc;
     --muted:#93a0b8; --accent:#3dd6c6; --accent2:#5b8cff; --warn:#f0b429; --rose:#ff6b8a;
@@ -43,7 +45,7 @@
   .consent-side .row .v.ok { color:var(--accent); }
   .consent-side .row .v.no { color:var(--rose); }
   .bar { height:12px; border-radius:999px; background:#1a2438; overflow:hidden; border:1px solid var(--line); }
-  .bar > i { display:block; height:100%; width:5.48%; background:linear-gradient(90deg,#3dd6c6,#5b8cff); }
+  .bar > i { display:block; height:100%; width:5.81%; background:linear-gradient(90deg,#3dd6c6,#5b8cff); }
   .bar-caption { display:flex; justify-content:space-between; color:var(--muted); font-size:0.72rem; margin-top:6px; }
   .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin-bottom:18px; }
   .kpi { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px; }
@@ -76,6 +78,15 @@
   td.num { text-align:right; font-variant-numeric:tabular-nums; }
   footer { margin-top:22px; color:var(--muted); font-size:0.75rem; border-top:1px solid var(--line); padding-top:14px; }
   .share-note { margin-bottom:14px; padding:10px 14px; border-radius:12px; border:1px solid #3a4f72; background:#121a2b; color:var(--muted); font-size:0.82rem; }
+
+
+  .hab-kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; margin-bottom:12px; }
+  .hab-table { width:100%; border-collapse:collapse; font-size:0.82rem; margin-top:8px; }
+  .hab-table th, .hab-table td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); }
+  .hab-table th { color:var(--muted); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.04em; }
+  .hab-table td.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .hab-call { color:#fff; font-weight:600; }
+
 </style>
 </head>
 <body>
@@ -83,25 +94,25 @@
   <header>
     <div>
       <h1>Report Usage App v1.0 — iOS Only</h1>
-      <div class="sub">ParkAlive · tracking dal 2026-11-30 al 2026-12-14 · Europe/Rome · aggiornato 2026-12-14 00:43</div>
+      <div class="sub">ParkAlive · tracking dal 2026-11-30 al 2026-12-14 · Europe/Rome · aggiornato 2026-12-14 20:42</div>
     </div>
     <div class="badge">iOS · live · Chart.js offline</div>
   </header>
 
-  <div class="share-note">Report standalone: grafici interattivi (hover per dettagli). Nessun login richiesto.</div>
+  <div class="share-note">Report standalone: grafici interattivi (hover per dettagli). Include sezione fidelizzati (≥3 giorni distinti).</div>
 
   <section class="snapshot">
     <div class="snap">
       <div class="t">Ok tracking</div>
-      <div class="b"><strong>5,48%</strong> = 123 / 2244</div>
+      <div class="b"><strong>5,81%</strong> = 131 / 2255</div>
     </div>
     <div class="snap">
       <div class="t">Oggi (2026-12-14)</div>
-      <div class="b"><strong>DAU 0</strong> · 0 opens · 0 feature clicks · 0 returning</div>
+      <div class="b"><strong>DAU 7</strong> · 9 opens · 5 feature clicks · 2 returning</div>
     </div>
     <div class="snap">
       <div class="t">Periodo</div>
-      <div class="b"><strong>160 opens</strong> · peak DAU 15 (12-06)</div>
+      <div class="b"><strong>169 opens</strong> · peak DAU 15 (12-06)</div>
     </div>
   </section>
 
@@ -113,40 +124,86 @@
     <div class="chart-box snapchart"><canvas id="cSnapshot"></canvas></div>
   </section>
 
+  <section class="card featured full" style="margin-bottom:16px">
+    <h2>Fidelizzati · ≥3 giorni distinti di apertura</h2>
+    <p>Call sign, aperture nella finestra di tracking, durata media sessioni (app_open → session_end), feature preferite.</p>
+    <div class="hab-kpis">
+      <div class="kpi highlight"><div class="label">Fidelizzati</div><div class="value">6</div><div class="hint">≥3 giorni</div></div>
+      <div class="kpi"><div class="label">Media opens</div><div class="value">6.7</div><div class="hint">per utente</div></div>
+      <div class="kpi"><div class="label">Media giorni</div><div class="value">4</div><div class="hint">giorni attivi</div></div>
+      <div class="kpi"><div class="label">Opens / giorno attivo</div><div class="value">1.73</div><div class="hint">media</div></div>
+      <div class="kpi return"><div class="label">Durata media</div><div class="value">1.56m</div><div class="hint">mediana 0.82m · 27 sessioni</div></div>
+    </div>
+    <div style="overflow:auto; margin-bottom:12px">
+      <table class="hab-table">
+        <thead><tr>
+          <th>Call sign</th><th class="num">Opens</th><th class="num">Giorni</th>
+          <th class="num">Avg min</th><th class="num">Med min</th>
+          <th>Top feature</th><th class="num">Clicks</th><th>Finestra</th>
+        </tr></thead>
+        <tbody>
+<tr><td class="hab-call">—</td><td class="num">7</td><td class="num">7</td><td class="num">0</td><td class="num">0</td><td>—</td><td class="num">0</td><td>2026-12-02 → 2026-12-09</td></tr>
+<tr><td class="hab-call">Alpine Shark 61</td><td class="num">12</td><td class="num">5</td><td class="num">1.98</td><td class="num">1.1</td><td>plan_route</td><td class="num">10</td><td>2026-12-06 → 2026-12-13</td></tr>
+<tr><td class="hab-call">White Cruiser 97</td><td class="num">8</td><td class="num">3</td><td class="num">2.39</td><td class="num">2.03</td><td>layer_ghost_estimated</td><td class="num">8</td><td>2026-11-30 → 2026-12-08</td></tr>
+<tr><td class="hab-call">—</td><td class="num">6</td><td class="num">3</td><td class="num">0.1</td><td class="num">0.01</td><td>plan_route</td><td class="num">2</td><td>2026-12-01 → 2026-12-05</td></tr>
+<tr><td class="hab-call">Thunder Hunter 56</td><td class="num">4</td><td class="num">3</td><td class="num">0.82</td><td class="num">0.07</td><td>plan_route</td><td class="num">2</td><td>2026-12-02 → 2026-12-05</td></tr>
+<tr><td class="hab-call">—</td><td class="num">3</td><td class="num">3</td><td class="num">0.31</td><td class="num">0.31</td><td>power_points</td><td class="num">2</td><td>2026-12-03 → 2026-12-13</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h2>Opens · giorni · durata per call sign</h2>
+        <p>Confronto fidelizzati.</p>
+        <div class="chart-box tall"><canvas id="cHabUsers"></canvas></div>
+      </div>
+      <div class="card">
+        <h2>Feature preferite (cohort)</h2>
+        <p>Clicks aggregati dei fidelizzati.</p>
+        <div class="chart-box tall"><canvas id="cHabFeat"></canvas></div>
+      </div>
+      <div class="card full">
+        <h2>Attività fidelizzati nel tempo</h2>
+        <p>Opens e DAU del solo gruppo ≥3 giorni.</p>
+        <div class="chart-box"><canvas id="cHabDaily"></canvas></div>
+      </div>
+    </div>
+  </section>
+
   <section class="consent-hero">
     <div class="consent-main">
       <div class="consent-label">Ok al tracciamento</div>
-      <div class="consent-pct">5,48<span>%</span></div>
+      <div class="consent-pct">5,81<span>%</span></div>
       <div class="consent-desc">Percentuale utenti con ok al tracking rispetto agli <strong>utenti totali su Supabase</strong> (proxy: ≥1 evento in <code>app_usage_events</code>, iOS).</div>
     </div>
     <div class="consent-side">
-      <div class="row"><span class="k">Utenti con ok (tracciati)</span><span class="v ok">123</span></div>
-      <div class="row"><span class="k">Utenti totali Supabase</span><span class="v">2244</span></div>
-      <div class="row"><span class="k">Senza eventi usage</span><span class="v no">2121</span></div>
-      <div><div class="bar"><i></i></div><div class="bar-caption"><span>tracked 123</span><span>total 2244</span></div></div>
+      <div class="row"><span class="k">Utenti con ok (tracciati)</span><span class="v ok">131</span></div>
+      <div class="row"><span class="k">Utenti totali Supabase</span><span class="v">2255</span></div>
+      <div class="row"><span class="k">Senza eventi usage</span><span class="v no">2124</span></div>
+      <div><div class="bar"><i></i></div><div class="bar-caption"><span>tracked 131</span><span>total 2255</span></div></div>
     </div>
   </section>
 
   <section class="kpis">
-    <div class="kpi highlight"><div class="label">% tracking ok</div><div class="value">5,48%</div><div class="hint">123 / 2244</div></div>
-    <div class="kpi return"><div class="label">Returners ≥2 open</div><div class="value">37</div><div class="hint">43,0% di 86 con ≥1 open</div></div>
-    <div class="kpi"><div class="label">App opens</div><div class="value">160</div><div class="hint">periodo intero</div></div>
-    <div class="kpi"><div class="label">Sessioni</div><div class="value">113</div><div class="hint">avg 1.35 min</div></div>
-    <div class="kpi"><div class="label">Minuti totali</div><div class="value">152.43</div><div class="hint">tempo in-app</div></div>
-    <div class="kpi"><div class="label">Feature clicks</div><div class="value">322</div><div class="hint">azioni tracciate</div></div>
-    <div class="kpi"><div class="label">Spot creati</div><div class="value">33</div><div class="hint">+ 56 facility</div></div>
+    <div class="kpi highlight"><div class="label">% tracking ok</div><div class="value">5,81%</div><div class="hint">131 / 2255</div></div>
+    <div class="kpi return"><div class="label">Returners ≥2 open</div><div class="value">38</div><div class="hint">41,8% di 91 con ≥1 open</div></div>
+    <div class="kpi"><div class="label">App opens</div><div class="value">169</div><div class="hint">periodo intero</div></div>
+    <div class="kpi"><div class="label">Sessioni</div><div class="value">118</div><div class="hint">avg 1.3 min</div></div>
+    <div class="kpi"><div class="label">Minuti totali</div><div class="value">153.16</div><div class="hint">tempo in-app</div></div>
+    <div class="kpi"><div class="label">Feature clicks</div><div class="value">327</div><div class="hint">azioni tracciate</div></div>
+    <div class="kpi"><div class="label">Spot creati</div><div class="value">35</div><div class="hint">+ 56 facility</div></div>
     <div class="kpi"><div class="label">Peak DAU</div><div class="value">15</div><div class="hint">2026-12-06</div></div>
   </section>
 
   <section class="grid">
     <div class="card featured full">
       <h2>Returning · utenti che hanno riaperto l’app</h2>
-      <p>Quanti utenti con ≥1 app_open sono tornati (≥2 aperture). Media aperture tra returners: <strong style="color:#e8eefc">3</strong>.</p>
+      <p>Quanti utenti con ≥1 app_open sono tornati (≥2 aperture). Media aperture tra returners: <strong style="color:#e8eefc">3.1</strong>.</p>
       <div class="ret-stats">
-        <div class="ret-stat"><div class="k">Con ≥1 open</div><div class="v">86</div></div>
-        <div class="ret-stat"><div class="k">Solo 1 open</div><div class="v">49</div></div>
-        <div class="ret-stat"><div class="k">≥2 open (return)</div><div class="v" style="color:#3dd6c6">37</div></div>
-        <div class="ret-stat"><div class="k">≥2 giorni distinti</div><div class="v" style="color:#f0b429">17</div></div>
+        <div class="ret-stat"><div class="k">Con ≥1 open</div><div class="v">91</div></div>
+        <div class="ret-stat"><div class="k">Solo 1 open</div><div class="v">53</div></div>
+        <div class="ret-stat"><div class="k">≥2 open (return)</div><div class="v" style="color:#3dd6c6">38</div></div>
+        <div class="ret-stat"><div class="k">≥2 giorni distinti</div><div class="v" style="color:#f0b429">19</div></div>
       </div>
       <div class="chart-box"><canvas id="cReturn"></canvas></div>
     </div>
@@ -201,7 +258,7 @@
         <tr><td>12-11</td><td class="num">11</td><td class="num">16</td><td class="num">4</td><td class="num">19</td><td class="num">2.2</td><td class="num">24.16</td><td class="num">10</td><td class="num">7</td><td class="num">1</td></tr>
         <tr><td>12-12</td><td class="num">6</td><td class="num">10</td><td class="num">1</td><td class="num">14</td><td class="num">1.13</td><td class="num">6.79</td><td class="num">8</td><td class="num">1</td><td class="num">0</td></tr>
         <tr><td>12-13</td><td class="num">10</td><td class="num">13</td><td class="num">5</td><td class="num">13</td><td class="num">0.56</td><td class="num">6.68</td><td class="num">9</td><td class="num">0</td><td class="num">0</td></tr>
-        <tr><td>12-14</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">6</td><td class="num">0</td></tr>
+        <tr><td>12-14</td><td class="num">7</td><td class="num">9</td><td class="num">2</td><td class="num">5</td><td class="num">0.15</td><td class="num">0.74</td><td class="num">11</td><td class="num">8</td><td class="num">0</td></tr>
         </tbody>
       </table>
       </div>
@@ -210,10 +267,12 @@
 
   <footer>
     Fonte: Supabase <code>app_usage_events</code> + <code>profiles</code> / <code>parking_spots</code> / <code>facility_service_reports</code>.
-    Solo <code>platform = ios</code>. Proxy tracking ok = utenti con ≥1 evento. Generato 2026-12-14 00:43 Europe/Rome.
+    Solo <code>platform = ios</code>. Fidelizzati = ≥3 giorni distinti con app_open. Generato 2026-12-14 20:42 Europe/Rome.
   </footer>
 </div>
 <script>
+
+
 
 
 /**
@@ -239,7 +298,7 @@
 
 </script>
 <script>
-const D = {"labels":["11-30","12-01","12-02","12-03","12-04","12-05","12-06","12-07","12-08","12-09","12-10","12-11","12-12","12-13","12-14"],"dau":[1,3,6,11,13,6,15,6,11,8,8,11,6,10,0],"opens":[1,10,6,15,16,7,18,8,18,11,11,16,10,13,0],"returning":[0,1,1,1,3,3,2,1,5,1,1,4,1,5,0],"avg_min":[0.22,1.76,0.63,1.45,0.91,1.41,1.87,1.82,1.31,0.8,1.25,2.2,1.13,0.56,0.0],"total_min":[0.22,15.8,1.26,14.52,11.86,8.48,22.41,10.92,17.04,4.77,7.49,24.16,6.79,6.68,0.0],"feature_clicks":[0,9,56,44,17,11,32,17,40,30,20,19,14,13,0],"accounts":[8,13,14,18,7,12,17,11,19,13,13,10,8,9,0],"spots":[4,0,5,1,1,0,0,2,3,2,1,7,1,0,6],"facility":[0,0,0,0,0,0,1,0,29,23,2,1,0,0,0],"feat_labels":["plan_route","filters","chats","search","power_points","driving_time_assistant","premium","layer_ghost_live","layer_ghost_estimated","settings","layer_facility_truck_stop","layer_facilities"],"feat_clicks":[82,42,37,30,23,18,12,10,10,9,5,5],"consent_pct":5.48,"tracked_users":123,"total_users":2244,"not_tracked":2121,"today":{"day":"2026-12-14","dau":0,"opens":0,"feature_clicks":0,"returning":0},"period_opens":160,"peak_dau":15,"peak_day":"12-06","android_events":0,"android_users":0,"returners":37,"users_with_open":86,"only_one":49,"multi_day":17,"avg_opens_returners":3.0};
+const D = {"labels":["11-30","12-01","12-02","12-03","12-04","12-05","12-06","12-07","12-08","12-09","12-10","12-11","12-12","12-13","12-14"],"dau":[1,3,6,11,13,6,15,6,11,8,8,11,6,10,7],"opens":[1,10,6,15,16,7,18,8,18,11,11,16,10,13,9],"returning":[0,1,1,1,3,3,2,1,5,1,1,4,1,5,2],"avg_min":[0.22,1.76,0.63,1.45,0.91,1.41,1.87,1.82,1.31,0.8,1.25,2.2,1.13,0.56,0.15],"total_min":[0.22,15.8,1.26,14.52,11.86,8.48,22.41,10.92,17.04,4.77,7.49,24.16,6.79,6.68,0.74],"feature_clicks":[0,9,56,44,17,11,32,17,40,30,20,19,14,13,5],"accounts":[8,13,14,18,7,12,17,11,19,13,13,10,8,9,11],"spots":[4,0,5,1,1,0,0,2,3,2,1,7,1,0,8],"facility":[0,0,0,0,0,0,1,0,29,23,2,1,0,0,0],"feat_labels":["plan_route","filters","chats","search","power_points","driving_time_assistant","premium","layer_ghost_live","layer_ghost_estimated","settings","layer_facility_truck_stop","layer_facilities"],"feat_clicks":[86,42,38,30,23,18,12,10,10,9,5,5],"consent_pct":5.81,"tracked_users":131,"total_users":2255,"not_tracked":2124,"today":{"day":"2026-12-14","dau":7,"opens":9,"feature_clicks":5,"returning":2},"period_opens":169,"peak_dau":15,"peak_day":"12-06","android_events":0,"android_users":0,"returners":38,"users_with_open":91,"only_one":53,"multi_day":19,"avg_opens_returners":3.1,"habitual":{"count":6,"avg_opens":6.7,"avg_days":4.0,"avg_opens_per_active_day":1.73,"avg_session_min":1.56,"median_session_min":0.82,"sessions":27,"callsigns":["\u2014","Alpine Shark 61","White Cruiser 97","\u2014","Thunder Hunter 56","\u2014"],"user_opens":[7,12,8,6,4,3],"user_days":[7,5,3,3,3,3],"user_avg_min":[0.0,1.98,2.39,0.1,0.82,0.31],"feat_labels":["plan_route","layer_ghost_estimated","filters","power_points","chats","ghost_forecast","driving_time_assistant","layer_ghost_unknown","ghost_forecast_play_tap","premium","settings","layer_border_crossings"],"feat_clicks":[14,8,7,5,3,2,2,2,2,1,1,1],"daily_labels":["11-30","12-01","12-02","12-03","12-04","12-05","12-06","12-07","12-08","12-09","12-11","12-12","12-13"],"daily_opens":[1,9,3,3,1,3,2,1,10,1,2,2,2],"daily_dau":[1,2,3,2,1,3,2,1,4,1,1,1,2]}};
 const grid = { color: 'rgba(148,163,184,0.15)' };
 const tick = { color: '#93a0b8', font: { size: 11 } };
 Chart.defaults.font.family = 'SF Pro Display, Segoe UI, system-ui, sans-serif';
@@ -395,6 +454,58 @@ new Chart(document.getElementById('cOutput'), {
   }
 });
 
+
+
+
+
+// HABITUAL_CHARTS
+new Chart(document.getElementById('cHabUsers'), {
+  type: 'bar',
+  data: {
+    labels: D.habitual.callsigns,
+    datasets: [
+      { label: 'Opens', data: D.habitual.user_opens, backgroundColor: '#3dd6c6', borderRadius: 6 },
+      { label: 'Giorni attivi', data: D.habitual.user_days, backgroundColor: '#5b8cff', borderRadius: 6 },
+      { label: 'Avg min sessione', data: D.habitual.user_avg_min, backgroundColor: '#f0b429', borderRadius: 6 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { labels: { color: '#93a0b8' } } },
+    scales: {
+      x: { ticks: tick, grid },
+      y: { ticks: tick, grid, beginAtZero: true }
+    }
+  }
+});
+new Chart(document.getElementById('cHabFeat'), {
+  type: 'bar',
+  data: {
+    labels: D.habitual.feat_labels,
+    datasets: [{ label: 'Clicks', data: D.habitual.feat_clicks, backgroundColor: '#5b8cff', borderRadius: 6 }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: { x: { ticks: tick, grid, beginAtZero: true }, y: { ticks: tick, grid } }
+  }
+});
+new Chart(document.getElementById('cHabDaily'), {
+  type: 'line',
+  data: {
+    labels: D.habitual.daily_labels,
+    datasets: [
+      { label: 'Opens fidelizzati', data: D.habitual.daily_opens, borderColor: '#3dd6c6', backgroundColor: 'rgba(61,214,198,0.15)', tension: 0.25, fill: true },
+      { label: 'DAU fidelizzati', data: D.habitual.daily_dau, borderColor: '#f0b429', backgroundColor: 'transparent', tension: 0.25 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { labels: { color: '#93a0b8' } } },
+    scales: { x: { ticks: tick, grid }, y: { ticks: tick, grid, beginAtZero: true } }
+  }
+});
 
 </script>
 </body>
